@@ -69,7 +69,7 @@ def splash():
     print(f'{"Frequency":<20}', ": ", FREQUENCY, " Hz")
     print(f'{"Period":<20}', ": ", PERIOD_NS, " ns\n")
 
-positions_us  = [1500, 1700, 1500, 1300, 1500]
+positions_us  = [1500, 1700, 1500, 1300, 1700]
 exit_code = 0
 channel_exported  = False
 
