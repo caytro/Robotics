@@ -1,20 +1,20 @@
 # ROB-2.3.4.2.4-Timer1 Input Capture
 
-                    ATmega328P
-        ┌─────────────────────────────────────┐
-        │                                     │
-16 MHz ─┼─► Prescaler /8 ──► TCNT1 (16 bits)  │
-        │                         │           │
-        │                         │           │
-        │                         ▼           │
-        │                    ICR1 (16 bits)   │
-        │                         ▲           │
-        │                         │           │
-PWM ────┼─► ICP1 (D8) ──► Détection de front │
-        │                         │           │
-        │                         ▼           │
-        │                  Interruption       │
-        └─────────────────────────────────────┘
+                        ATmega328P
+            ┌─────────────────────────────────────┐
+            │                                     │
+    16 MHz ─┼─► Prescaler /8 ──► TCNT1 (16 bits)  │
+            │                         │           │
+            │                         │           │
+            │                         ▼           │
+            │                    ICR1 (16 bits)   │
+            │                         ▲           │
+            │                         │           │
+    PWM ────┼─► ICP1 (D8) ──► Détection de front  │
+            │                         │           │
+            │                         ▼           │
+            │                  Interruption       │
+            └─────────────────────────────────────┘
 
 | Registre | Bit | Position | Fonction |
 |---|---|---:|---|
