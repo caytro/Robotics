@@ -69,10 +69,10 @@ def splash():
     print(f'{"Frequency":<20}', ": ", FREQUENCY, " Hz")
     print(f'{"Period":<20}', ": ", PERIOD_NS, " ns\n")
 
-# positions_us  = [1500, 1700, 1500, 1300, 1700]
-positions_us  = [1500]
-initial_position = 1300
-final_position = 1700
+positions_us  = [1500, 1700, 1500, 1300, 1700]
+# positions_us  = [1500]
+# initial_position = 1300
+# final_position = 1700
 exit_code = 0
 channel_exported  = False
 
@@ -105,19 +105,17 @@ try:
     print(f"Set period : {PERIOD_NS} ns...")
     (PWM_PATH / "period").write_text(str(PERIOD_NS))
     print(f"Set duty_cycle : {positions_us[0]} us...")
-    (PWM_PATH / "duty_cycle").write_text(str(initial_position * 1000))
+    # (PWM_PATH / "duty_cycle").write_text(str(initial_position * 1000))
     print("Set polarity : normal...")
     (PWM_PATH / "polarity").write_text("normal")
     print(f"Enabling PWM channel {PWM_CHANNEL}...")
     (PWM_PATH / "enable").write_text(str(1))
-    time.sleep(1)
     print("Sending positions...")
 
     for i, position in enumerate(positions_us, start=1):
         print("Position ",str(i), " : ", str(position), "us")
         (PWM_PATH / "duty_cycle").write_text(str(position * 1000))
-        time.sleep(120)
-    (PWM_PATH / "duty_cycle").write_text(str(final_position * 1000))
+        time.sleep(3)
     time.sleep(1)
 
 except KeyboardInterrupt:
